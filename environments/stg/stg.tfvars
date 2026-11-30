@@ -1144,6 +1144,7 @@ frontends = [
     dns_zone_name  = "staging.platform.hmcts.net"
     backend_domain = ["firewall-prod-int-palo-sdsstg.uksouth.cloudapp.azure.com"]
     disabled_rules = {}
+    cipher_suite_policy = "TLS12_2023"
   },
   {
     name           = "appreg"
