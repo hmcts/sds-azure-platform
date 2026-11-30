@@ -1139,11 +1139,11 @@ frontends = [
     global_exclusions = []
   },
   {
-    name           = "hmcts-courtfines-staging"
-    custom_domain  = "courtfines-app.staging.platform.hmcts.net"
-    dns_zone_name  = "staging.platform.hmcts.net"
-    backend_domain = ["firewall-prod-int-palo-sdsstg.uksouth.cloudapp.azure.com"]
-    disabled_rules = {}
+    name                = "hmcts-courtfines-staging"
+    custom_domain       = "courtfines-app.staging.platform.hmcts.net"
+    dns_zone_name       = "staging.platform.hmcts.net"
+    backend_domain      = ["firewall-prod-int-palo-sdsstg.uksouth.cloudapp.azure.com"]
+    disabled_rules      = {}
     cipher_suite_policy = "TLS12_2023"
   },
   {
