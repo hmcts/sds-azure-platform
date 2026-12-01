@@ -720,6 +720,490 @@ frontends = [
             match_values       = ["POST"]
           }
         ]
+      },
+      {
+        name                           = "RateLimitDefendantSearch"
+        priority                       = 21
+        type                           = "RateLimitRule"
+        action                         = "Block"
+        rate_limit_duration_in_minutes = 5
+        rate_limit_threshold           = 50
+        match_conditions = [
+          {
+            match_variable     = "RequestUri"
+            operator           = "RegEx"
+            negation_condition = false
+            match_values       = ["/opal-fines-service/defendant-accounts/search/?(?:\\?.*)?$"]
+          },
+          {
+            match_variable     = "RequestMethod"
+            operator           = "Equal"
+            negation_condition = false
+            match_values       = ["POST"]
+          }
+        ]
+      },
+      {
+        name                           = "RateLimitMinorCreditorSearch"
+        priority                       = 22
+        type                           = "RateLimitRule"
+        action                         = "Block"
+        rate_limit_duration_in_minutes = 5
+        rate_limit_threshold           = 50
+        match_conditions = [
+          {
+            match_variable     = "RequestUri"
+            operator           = "RegEx"
+            negation_condition = false
+            match_values       = ["/opal-fines-service/minor-creditor-accounts/search/?(?:\\?.*)?$"]
+          },
+          {
+            match_variable     = "RequestMethod"
+            operator           = "Equal"
+            negation_condition = false
+            match_values       = ["POST"]
+          }
+        ]
+      },
+      {
+        name                           = "RateLimitDefendantHistory"
+        priority                       = 23
+        type                           = "RateLimitRule"
+        action                         = "Block"
+        rate_limit_duration_in_minutes = 5
+        rate_limit_threshold           = 60
+        match_conditions = [
+          {
+            match_variable     = "RequestUri"
+            operator           = "RegEx"
+            negation_condition = false
+            match_values       = ["/opal-fines-service/defendant-accounts/[0-9]+/history/?(?:\\?.*)?$"]
+          },
+          {
+            match_variable     = "RequestMethod"
+            operator           = "Equal"
+            negation_condition = false
+            match_values       = ["GET"]
+          }
+        ]
+      },
+      {
+        name                           = "RateLimitMajorCreditorHistory"
+        priority                       = 24
+        type                           = "RateLimitRule"
+        action                         = "Block"
+        rate_limit_duration_in_minutes = 5
+        rate_limit_threshold           = 60
+        match_conditions = [
+          {
+            match_variable     = "RequestUri"
+            operator           = "RegEx"
+            negation_condition = false
+            match_values       = ["/opal-fines-service/major-creditor-accounts/[0-9]+/history/?(?:\\?.*)?$"]
+          },
+          {
+            match_variable     = "RequestMethod"
+            operator           = "Equal"
+            negation_condition = false
+            match_values       = ["GET"]
+          }
+        ]
+      },
+      {
+        name                           = "RateLimitMinorCreditorHistory"
+        priority                       = 25
+        type                           = "RateLimitRule"
+        action                         = "Block"
+        rate_limit_duration_in_minutes = 5
+        rate_limit_threshold           = 60
+        match_conditions = [
+          {
+            match_variable     = "RequestUri"
+            operator           = "RegEx"
+            negation_condition = false
+            match_values       = ["/opal-fines-service/minor-creditor-accounts/[0-9]+/history/?(?:\\?.*)?$"]
+          },
+          {
+            match_variable     = "RequestMethod"
+            operator           = "Equal"
+            negation_condition = false
+            match_values       = ["GET"]
+          }
+        ]
+      },
+      {
+        name                           = "RateLimitAddEnforcement"
+        priority                       = 26
+        type                           = "RateLimitRule"
+        action                         = "Block"
+        rate_limit_duration_in_minutes = 5
+        rate_limit_threshold           = 30
+        match_conditions = [
+          {
+            match_variable     = "RequestUri"
+            operator           = "RegEx"
+            negation_condition = false
+            match_values       = ["/opal-fines-service/defendant-accounts/[0-9]+/enforcements/?(?:\\?.*)?$"]
+          },
+          {
+            match_variable     = "RequestMethod"
+            operator           = "Equal"
+            negation_condition = false
+            match_values       = ["POST"]
+          }
+        ]
+      },
+      {
+        name                           = "RateLimitAddPaymentTerms"
+        priority                       = 27
+        type                           = "RateLimitRule"
+        action                         = "Block"
+        rate_limit_duration_in_minutes = 5
+        rate_limit_threshold           = 30
+        match_conditions = [
+          {
+            match_variable     = "RequestUri"
+            operator           = "RegEx"
+            negation_condition = false
+            match_values       = ["/opal-fines-service/defendant-accounts/[0-9]+/payment-terms/?(?:\\?.*)?$"]
+          },
+          {
+            match_variable     = "RequestMethod"
+            operator           = "Equal"
+            negation_condition = false
+            match_values       = ["POST"]
+          }
+        ]
+      },
+      {
+        name                           = "RateLimitPaymentCardRequest"
+        priority                       = 28
+        type                           = "RateLimitRule"
+        action                         = "Block"
+        rate_limit_duration_in_minutes = 5
+        rate_limit_threshold           = 30
+        match_conditions = [
+          {
+            match_variable     = "RequestUri"
+            operator           = "RegEx"
+            negation_condition = false
+            match_values       = ["/opal-fines-service/defendant-accounts/[0-9]+/payment-card-request/?(?:\\?.*)?$"]
+          },
+          {
+            match_variable     = "RequestMethod"
+            operator           = "Equal"
+            negation_condition = false
+            match_values       = ["POST"]
+          }
+        ]
+      },
+      {
+        name                           = "RateLimitAddDefendantParty"
+        priority                       = 29
+        type                           = "RateLimitRule"
+        action                         = "Block"
+        rate_limit_duration_in_minutes = 5
+        rate_limit_threshold           = 60
+        match_conditions = [
+          {
+            match_variable     = "RequestUri"
+            operator           = "RegEx"
+            negation_condition = false
+            match_values       = ["/opal-fines-service/defendant-accounts/[0-9]+/defendant-account-parties/?(?:\\?.*)?$"]
+          },
+          {
+            match_variable     = "RequestMethod"
+            operator           = "Equal"
+            negation_condition = false
+            match_values       = ["POST"]
+          }
+        ]
+      },
+      {
+        name                           = "RateLimitReplaceDefendantParty"
+        priority                       = 30
+        type                           = "RateLimitRule"
+        action                         = "Block"
+        rate_limit_duration_in_minutes = 5
+        rate_limit_threshold           = 60
+        match_conditions = [
+          {
+            match_variable     = "RequestUri"
+            operator           = "RegEx"
+            negation_condition = false
+            match_values       = ["/opal-fines-service/defendant-accounts/[0-9]+/defendant-account-parties/[0-9]+/?(?:\\?.*)?$"]
+          },
+          {
+            match_variable     = "RequestMethod"
+            operator           = "Equal"
+            negation_condition = false
+            match_values       = ["PUT"]
+          }
+        ]
+      },
+      {
+        name                           = "RateLimitRemoveDefendantParty"
+        priority                       = 31
+        type                           = "RateLimitRule"
+        action                         = "Block"
+        rate_limit_duration_in_minutes = 5
+        rate_limit_threshold           = 60
+        match_conditions = [
+          {
+            match_variable     = "RequestUri"
+            operator           = "RegEx"
+            negation_condition = false
+            match_values       = ["/opal-fines-service/defendant-accounts/[0-9]+/defendant-account-parties/[0-9]+/?(?:\\?.*)?$"]
+          },
+          {
+            match_variable     = "RequestMethod"
+            operator           = "Equal"
+            negation_condition = false
+            match_values       = ["DELETE"]
+          }
+        ]
+      },
+      {
+        name                           = "RateLimitUpdateDefendantAccount"
+        priority                       = 32
+        type                           = "RateLimitRule"
+        action                         = "Block"
+        rate_limit_duration_in_minutes = 5
+        rate_limit_threshold           = 60
+        match_conditions = [
+          {
+            match_variable     = "RequestUri"
+            operator           = "RegEx"
+            negation_condition = false
+            match_values       = ["/opal-fines-service/defendant-accounts/[0-9]+/?(?:\\?.*)?$"]
+          },
+          {
+            match_variable     = "RequestMethod"
+            operator           = "Equal"
+            negation_condition = false
+            match_values       = ["PATCH"]
+          }
+        ]
+      },
+      {
+        name                           = "RateLimitUpdateMinorCreditor"
+        priority                       = 33
+        type                           = "RateLimitRule"
+        action                         = "Block"
+        rate_limit_duration_in_minutes = 5
+        rate_limit_threshold           = 60
+        match_conditions = [
+          {
+            match_variable     = "RequestUri"
+            operator           = "RegEx"
+            negation_condition = false
+            match_values       = ["/opal-fines-service/minor-creditor-accounts/[0-9]+/?(?:\\?.*)?$"]
+          },
+          {
+            match_variable     = "RequestMethod"
+            operator           = "Equal"
+            negation_condition = false
+            match_values       = ["PATCH"]
+          }
+        ]
+      },
+      {
+        name                           = "RateLimitRemoveEnforcementHold"
+        priority                       = 34
+        type                           = "RateLimitRule"
+        action                         = "Block"
+        rate_limit_duration_in_minutes = 5
+        rate_limit_threshold           = 60
+        match_conditions = [
+          {
+            match_variable     = "RequestUri"
+            operator           = "RegEx"
+            negation_condition = false
+            match_values       = ["/opal-fines-service/defendant-accounts/[0-9]+/remove-enf-hold/?(?:\\?.*)?$"]
+          },
+          {
+            match_variable     = "RequestMethod"
+            operator           = "Equal"
+            negation_condition = false
+            match_values       = ["PATCH"]
+          }
+        ]
+      },
+      {
+        name                           = "RateLimitConsolidatedAccounts"
+        priority                       = 35
+        type                           = "RateLimitRule"
+        action                         = "Block"
+        rate_limit_duration_in_minutes = 5
+        rate_limit_threshold           = 300
+        match_conditions = [
+          {
+            match_variable     = "RequestUri"
+            operator           = "RegEx"
+            negation_condition = false
+            match_values       = ["/opal-fines-service/defendant-accounts/[0-9]+/consolidated-accounts/?(?:\\?.*)?$"]
+          },
+          {
+            match_variable     = "RequestMethod"
+            operator           = "Equal"
+            negation_condition = false
+            match_values       = ["GET"]
+          }
+        ]
+      },
+      {
+        name                           = "RateLimitDefendantImpositions"
+        priority                       = 36
+        type                           = "RateLimitRule"
+        action                         = "Block"
+        rate_limit_duration_in_minutes = 5
+        rate_limit_threshold           = 300
+        match_conditions = [
+          {
+            match_variable     = "RequestUri"
+            operator           = "RegEx"
+            negation_condition = false
+            match_values       = ["/opal-fines-service/defendant-accounts/[0-9]+/impositions/?(?:\\?.*)?$"]
+          },
+          {
+            match_variable     = "RequestMethod"
+            operator           = "Equal"
+            negation_condition = false
+            match_values       = ["GET"]
+          }
+        ]
+      },
+      {
+        name                           = "RateLimitDefendantAtAGlance"
+        priority                       = 37
+        type                           = "RateLimitRule"
+        action                         = "Block"
+        rate_limit_duration_in_minutes = 5
+        rate_limit_threshold           = 300
+        match_conditions = [
+          {
+            match_variable     = "RequestUri"
+            operator           = "RegEx"
+            negation_condition = false
+            match_values       = ["/opal-fines-service/defendant-accounts/[0-9]+/at-a-glance/?(?:\\?.*)?$"]
+          },
+          {
+            match_variable     = "RequestMethod"
+            operator           = "Equal"
+            negation_condition = false
+            match_values       = ["GET"]
+          }
+        ]
+      },
+      {
+        name                           = "RateLimitDefendantHeader"
+        priority                       = 38
+        type                           = "RateLimitRule"
+        action                         = "Block"
+        rate_limit_duration_in_minutes = 5
+        rate_limit_threshold           = 300
+        match_conditions = [
+          {
+            match_variable     = "RequestUri"
+            operator           = "RegEx"
+            negation_condition = false
+            match_values       = ["/opal-fines-service/defendant-accounts/[0-9]+/header-summary/?(?:\\?.*)?$"]
+          },
+          {
+            match_variable     = "RequestMethod"
+            operator           = "Equal"
+            negation_condition = false
+            match_values       = ["GET"]
+          }
+        ]
+      },
+      {
+        name                           = "RateLimitMajorCreditorAtAGlance"
+        priority                       = 39
+        type                           = "RateLimitRule"
+        action                         = "Block"
+        rate_limit_duration_in_minutes = 5
+        rate_limit_threshold           = 300
+        match_conditions = [
+          {
+            match_variable     = "RequestUri"
+            operator           = "RegEx"
+            negation_condition = false
+            match_values       = ["/opal-fines-service/major-creditor-accounts/[0-9]+/at-a-glance/?(?:\\?.*)?$"]
+          },
+          {
+            match_variable     = "RequestMethod"
+            operator           = "Equal"
+            negation_condition = false
+            match_values       = ["GET"]
+          }
+        ]
+      },
+      {
+        name                           = "RateLimitMajorCreditorHeader"
+        priority                       = 40
+        type                           = "RateLimitRule"
+        action                         = "Block"
+        rate_limit_duration_in_minutes = 5
+        rate_limit_threshold           = 300
+        match_conditions = [
+          {
+            match_variable     = "RequestUri"
+            operator           = "RegEx"
+            negation_condition = false
+            match_values       = ["/opal-fines-service/major-creditor-accounts/[0-9]+/header-summary/?(?:\\?.*)?$"]
+          },
+          {
+            match_variable     = "RequestMethod"
+            operator           = "Equal"
+            negation_condition = false
+            match_values       = ["GET"]
+          }
+        ]
+      },
+      {
+        name                           = "RateLimitMinorCreditorAtAGlance"
+        priority                       = 41
+        type                           = "RateLimitRule"
+        action                         = "Block"
+        rate_limit_duration_in_minutes = 5
+        rate_limit_threshold           = 300
+        match_conditions = [
+          {
+            match_variable     = "RequestUri"
+            operator           = "RegEx"
+            negation_condition = false
+            match_values       = ["/opal-fines-service/minor-creditor-accounts/[0-9]+/at-a-glance/?(?:\\?.*)?$"]
+          },
+          {
+            match_variable     = "RequestMethod"
+            operator           = "Equal"
+            negation_condition = false
+            match_values       = ["GET"]
+          }
+        ]
+      },
+      {
+        name                           = "RateLimitMinorCreditorHeader"
+        priority                       = 42
+        type                           = "RateLimitRule"
+        action                         = "Block"
+        rate_limit_duration_in_minutes = 5
+        rate_limit_threshold           = 300
+        match_conditions = [
+          {
+            match_variable     = "RequestUri"
+            operator           = "RegEx"
+            negation_condition = false
+            match_values       = ["/opal-fines-service/minor-creditor-accounts/[0-9]+/header-summary/?(?:\\?.*)?$"]
+          },
+          {
+            match_variable     = "RequestMethod"
+            operator           = "Equal"
+            negation_condition = false
+            match_values       = ["GET"]
+          }
+        ]
       }
     ]
   },
