@@ -820,6 +820,7 @@ frontends = [
     dns_zone_name  = "courtfines.justice.gov.uk"
     backend_domain = ["firewall-prod-int-palo-sdsprod.uksouth.cloudapp.azure.com"]
     disabled_rules = {}
+    cipher_suite_policy = "TLS12_2023"
 
     global_exclusions = [
       {
