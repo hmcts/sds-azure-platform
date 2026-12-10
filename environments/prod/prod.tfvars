@@ -38,6 +38,22 @@ global_blocklist = [
         transforms         = ["Lowercase"]
       }
     ]
+  },
+  # https://techcommunity.microsoft.com/blog/azurenetworksecurityblog/addressing-cve-2026-142748-upgrade-guidance-and-azure-waf-mitigations/4580359
+  {
+    name   = "CVE2026142748"
+    action = "Log"
+    match_conditions = [
+      {
+        match_variable     = "RequestUri"
+        operator           = "RegEx"
+        negation_condition = false
+        transforms         = ["UrlDecode", "Lowercase"]
+        match_values = [
+          "([\"\\x93\\x94]|\u201c|\u201d|\uff02|%u(0022|201[cd]|ff02))\\s*(,|\uff0c|%u(002|ff0)c)\\s*(\\d|\uff10|\uff11|\uff12|\uff13|\uff14|\uff15|\uff16|\uff17|\uff18|\uff19|%u(003|ff1)\\d)+((u|%u00[57]5)?([sil]|%u00([46][9c]|[57]3))|[%&]|%u002[56])?\\s*(\\)|\uff09|%u(002|ff0)9)\\s*([\\0\\r\\n\\x85]|\u0085|\u2028|\u2029|%u(000[0ad]|0085|202[89]))"
+        ]
+      }
+    ]
   }
 ]
 
