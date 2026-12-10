@@ -41,7 +41,7 @@ global_blocklist = [
   # https://techcommunity.microsoft.com/blog/azurenetworksecurityblog/addressing-cve-2026-142748-upgrade-guidance-and-azure-waf-mitigations/4580359
   {
     name   = "CVE2026142748"
-    action = "Log"
+    action = "Block"
     match_conditions = [
       {
         match_variable     = "RequestUri"
