@@ -80,15 +80,19 @@ gateways:
       - product: opal
         component: fines-service
         ssl_enabled: true
+        request_timeout: 60
       - product: opal
         component: logging-service
         ssl_enabled: true
+        request_timeout: 60
       - product: opal
         component: legacy-db-stub
         ssl_enabled: true
+        request_timeout: 60
       - product: opal
         component: user-service
         ssl_enabled: true
+        request_timeout: 60
     # Apps Reg
       - product: appreg
         component: api
@@ -96,6 +100,8 @@ gateways:
       - product: opal
         component: file-handler-service
         ssl_enabled: true
+        request_timeout: 60
       - product: opal
         component: maintenance-service
         ssl_enabled: true
+        request_timeout: 60
