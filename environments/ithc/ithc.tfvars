@@ -766,7 +766,7 @@ frontends = [
         match_conditions = [
           {
             match_variable     = "RequestUri"
-            operator           = "RegEx"
+            operator           = "Contains"
             negation_condition = false
             match_values       = ["/opal-fines-service/defendant-accounts/search"]
           },
