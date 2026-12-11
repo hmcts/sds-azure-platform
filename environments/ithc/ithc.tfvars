@@ -612,6 +612,7 @@ frontends = [
         selector       = "dtSa"
       }
     ]
+    # Front Door permits five regex custom rules per policy; global_blocklist uses two.
     custom_rules = [
       {
         name     = "IPMatchWhitelist"
@@ -738,7 +739,7 @@ frontends = [
         action                         = "Block"
         rate_limit_duration_in_minutes = 5
         # Provisional ITHC limit; tune against legitimate draft-creation activity.
-        rate_limit_threshold = 30
+        rate_limit_threshold           = 30
 
         match_conditions = [
           {
@@ -767,7 +768,7 @@ frontends = [
             match_variable     = "RequestUri"
             operator           = "RegEx"
             negation_condition = false
-            match_values       = ["/opal-fines-service/defendant-accounts/search/?(?:\\?.*)?$"]
+            match_values       = ["/opal-fines-service/defendant-accounts/search"]
           },
           {
             match_variable     = "RequestMethod"
@@ -787,9 +788,9 @@ frontends = [
         match_conditions = [
           {
             match_variable     = "RequestUri"
-            operator           = "RegEx"
+            operator           = "Contains"
             negation_condition = false
-            match_values       = ["/opal-fines-service/minor-creditor-accounts/search/?(?:\\?.*)?$"]
+            match_values       = ["/opal-fines-service/minor-creditor-accounts/search"]
           },
           {
             match_variable     = "RequestMethod"
@@ -809,9 +810,9 @@ frontends = [
         match_conditions = [
           {
             match_variable     = "RequestUri"
-            operator           = "RegEx"
+            operator           = "Contains"
             negation_condition = false
-            match_values       = ["/opal-fines-service/defendant-accounts/[0-9]+/history/?(?:\\?.*)?$"]
+            match_values       = ["/history"]
           },
           {
             match_variable     = "RequestMethod"
@@ -831,9 +832,15 @@ frontends = [
         match_conditions = [
           {
             match_variable     = "RequestUri"
-            operator           = "RegEx"
+            operator           = "Contains"
             negation_condition = false
-            match_values       = ["/opal-fines-service/major-creditor-accounts/[0-9]+/history/?(?:\\?.*)?$"]
+            match_values       = ["/opal-fines-service/defendant-accounts/"]
+          },
+          {
+            match_variable     = "RequestUri"
+            operator           = "Contains"
+            negation_condition = false
+            match_values       = ["/history"]
           },
           {
             match_variable     = "RequestMethod"
@@ -853,9 +860,15 @@ frontends = [
         match_conditions = [
           {
             match_variable     = "RequestUri"
-            operator           = "RegEx"
+            operator           = "Contains"
             negation_condition = false
-            match_values       = ["/opal-fines-service/minor-creditor-accounts/[0-9]+/history/?(?:\\?.*)?$"]
+            match_values       = ["/opal-fines-service/major-creditor-accounts/"]
+          },
+          {
+            match_variable     = "RequestUri"
+            operator           = "Contains"
+            negation_condition = false
+            match_values       = ["/history"]
           },
           {
             match_variable     = "RequestMethod"
@@ -875,9 +888,15 @@ frontends = [
         match_conditions = [
           {
             match_variable     = "RequestUri"
-            operator           = "RegEx"
+            operator           = "Contains"
             negation_condition = false
-            match_values       = ["/opal-fines-service/defendant-accounts/[0-9]+/enforcements/?(?:\\?.*)?$"]
+            match_values       = ["/opal-fines-service/minor-creditor-accounts/"]
+          },
+          {
+            match_variable     = "RequestUri"
+            operator           = "Contains"
+            negation_condition = false
+            match_values       = ["/enforcements"]
           },
           {
             match_variable     = "RequestMethod"
@@ -897,9 +916,15 @@ frontends = [
         match_conditions = [
           {
             match_variable     = "RequestUri"
-            operator           = "RegEx"
+            operator           = "Contains"
             negation_condition = false
-            match_values       = ["/opal-fines-service/defendant-accounts/[0-9]+/payment-terms/?(?:\\?.*)?$"]
+            match_values       = ["/opal-fines-service/defendant-accounts/"]
+          },
+          {
+            match_variable     = "RequestUri"
+            operator           = "Contains"
+            negation_condition = false
+            match_values       = ["/payment-terms"]
           },
           {
             match_variable     = "RequestMethod"
@@ -919,9 +944,15 @@ frontends = [
         match_conditions = [
           {
             match_variable     = "RequestUri"
-            operator           = "RegEx"
+            operator           = "Contains"
             negation_condition = false
-            match_values       = ["/opal-fines-service/defendant-accounts/[0-9]+/payment-card-request/?(?:\\?.*)?$"]
+            match_values       = ["/opal-fines-service/defendant-accounts/"]
+          },
+          {
+            match_variable     = "RequestUri"
+            operator           = "Contains"
+            negation_condition = false
+            match_values       = ["/payment-card-request"]
           },
           {
             match_variable     = "RequestMethod"
@@ -941,9 +972,15 @@ frontends = [
         match_conditions = [
           {
             match_variable     = "RequestUri"
-            operator           = "RegEx"
+            operator           = "Contains"
             negation_condition = false
-            match_values       = ["/opal-fines-service/defendant-accounts/[0-9]+/defendant-account-parties/?(?:\\?.*)?$"]
+            match_values       = ["/opal-fines-service/defendant-accounts/"]
+          },
+          {
+            match_variable     = "RequestUri"
+            operator           = "Contains"
+            negation_condition = false
+            match_values       = ["/defendant-account-parties"]
           },
           {
             match_variable     = "RequestMethod"
@@ -963,9 +1000,15 @@ frontends = [
         match_conditions = [
           {
             match_variable     = "RequestUri"
-            operator           = "RegEx"
+            operator           = "Contains"
             negation_condition = false
-            match_values       = ["/opal-fines-service/defendant-accounts/[0-9]+/defendant-account-parties/[0-9]+/?(?:\\?.*)?$"]
+            match_values       = ["/opal-fines-service/defendant-accounts/"]
+          },
+          {
+            match_variable     = "RequestUri"
+            operator           = "Contains"
+            negation_condition = false
+            match_values       = ["/defendant-account-parties/"]
           },
           {
             match_variable     = "RequestMethod"
@@ -985,9 +1028,15 @@ frontends = [
         match_conditions = [
           {
             match_variable     = "RequestUri"
-            operator           = "RegEx"
+            operator           = "Contains"
             negation_condition = false
-            match_values       = ["/opal-fines-service/defendant-accounts/[0-9]+/defendant-account-parties/[0-9]+/?(?:\\?.*)?$"]
+            match_values       = ["/opal-fines-service/defendant-accounts/"]
+          },
+          {
+            match_variable     = "RequestUri"
+            operator           = "Contains"
+            negation_condition = false
+            match_values       = ["/defendant-account-parties/"]
           },
           {
             match_variable     = "RequestMethod"
@@ -1007,7 +1056,13 @@ frontends = [
         match_conditions = [
           {
             match_variable     = "RequestUri"
-            operator           = "RegEx"
+            operator           = "Contains"
+            negation_condition = false
+            match_values       = ["/opal-fines-service/defendant-accounts/"]
+          },
+          {
+            match_variable     = "RequestUri"
+            operator           = "Contains"
             negation_condition = false
             match_values       = ["/opal-fines-service/defendant-accounts/[0-9]+/?(?:\\?.*)?$"]
           },
@@ -1051,9 +1106,15 @@ frontends = [
         match_conditions = [
           {
             match_variable     = "RequestUri"
-            operator           = "RegEx"
+            operator           = "Contains"
             negation_condition = false
-            match_values       = ["/opal-fines-service/defendant-accounts/[0-9]+/remove-enf-hold/?(?:\\?.*)?$"]
+            match_values       = ["/opal-fines-service/minor-creditor-accounts/"]
+          },
+          {
+            match_variable     = "RequestUri"
+            operator           = "Contains"
+            negation_condition = false
+            match_values       = ["/remove-enf-hold"]
           },
           {
             match_variable     = "RequestMethod"
@@ -1073,9 +1134,15 @@ frontends = [
         match_conditions = [
           {
             match_variable     = "RequestUri"
-            operator           = "RegEx"
+            operator           = "Contains"
             negation_condition = false
-            match_values       = ["/opal-fines-service/defendant-accounts/[0-9]+/consolidated-accounts/?(?:\\?.*)?$"]
+            match_values       = ["/opal-fines-service/defendant-accounts/"]
+          },
+          {
+            match_variable     = "RequestUri"
+            operator           = "Contains"
+            negation_condition = false
+            match_values       = ["/consolidated-accounts"]
           },
           {
             match_variable     = "RequestMethod"
@@ -1095,9 +1162,15 @@ frontends = [
         match_conditions = [
           {
             match_variable     = "RequestUri"
-            operator           = "RegEx"
+            operator           = "Contains"
             negation_condition = false
-            match_values       = ["/opal-fines-service/defendant-accounts/[0-9]+/impositions/?(?:\\?.*)?$"]
+            match_values       = ["/opal-fines-service/defendant-accounts/"]
+          },
+          {
+            match_variable     = "RequestUri"
+            operator           = "Contains"
+            negation_condition = false
+            match_values       = ["/impositions"]
           },
           {
             match_variable     = "RequestMethod"
@@ -1117,9 +1190,15 @@ frontends = [
         match_conditions = [
           {
             match_variable     = "RequestUri"
-            operator           = "RegEx"
+            operator           = "Contains"
             negation_condition = false
-            match_values       = ["/opal-fines-service/defendant-accounts/[0-9]+/at-a-glance/?(?:\\?.*)?$"]
+            match_values       = ["/opal-fines-service/defendant-accounts/"]
+          },
+          {
+            match_variable     = "RequestUri"
+            operator           = "Contains"
+            negation_condition = false
+            match_values       = ["/at-a-glance"]
           },
           {
             match_variable     = "RequestMethod"
@@ -1139,9 +1218,15 @@ frontends = [
         match_conditions = [
           {
             match_variable     = "RequestUri"
-            operator           = "RegEx"
+            operator           = "Contains"
             negation_condition = false
-            match_values       = ["/opal-fines-service/defendant-accounts/[0-9]+/header-summary/?(?:\\?.*)?$"]
+            match_values       = ["/opal-fines-service/defendant-accounts/"]
+          },
+          {
+            match_variable     = "RequestUri"
+            operator           = "Contains"
+            negation_condition = false
+            match_values       = ["/header-summary"]
           },
           {
             match_variable     = "RequestMethod"
@@ -1161,9 +1246,15 @@ frontends = [
         match_conditions = [
           {
             match_variable     = "RequestUri"
-            operator           = "RegEx"
+            operator           = "Contains"
             negation_condition = false
-            match_values       = ["/opal-fines-service/major-creditor-accounts/[0-9]+/at-a-glance/?(?:\\?.*)?$"]
+            match_values       = ["/opal-fines-service/defendant-accounts/"]
+          },
+          {
+            match_variable     = "RequestUri"
+            operator           = "Contains"
+            negation_condition = false
+            match_values       = ["/at-a-glance"]
           },
           {
             match_variable     = "RequestMethod"
@@ -1183,9 +1274,15 @@ frontends = [
         match_conditions = [
           {
             match_variable     = "RequestUri"
-            operator           = "RegEx"
+            operator           = "Contains"
             negation_condition = false
-            match_values       = ["/opal-fines-service/major-creditor-accounts/[0-9]+/header-summary/?(?:\\?.*)?$"]
+            match_values       = ["/opal-fines-service/major-creditor-accounts/"]
+          },
+          {
+            match_variable     = "RequestUri"
+            operator           = "Contains"
+            negation_condition = false
+            match_values       = ["/header-summary"]
           },
           {
             match_variable     = "RequestMethod"
@@ -1205,9 +1302,15 @@ frontends = [
         match_conditions = [
           {
             match_variable     = "RequestUri"
-            operator           = "RegEx"
+            operator           = "Contains"
             negation_condition = false
-            match_values       = ["/opal-fines-service/minor-creditor-accounts/[0-9]+/at-a-glance/?(?:\\?.*)?$"]
+            match_values       = ["/opal-fines-service/major-creditor-accounts/"]
+          },
+          {
+            match_variable     = "RequestUri"
+            operator           = "Contains"
+            negation_condition = false
+            match_values       = ["/at-a-glance"]
           },
           {
             match_variable     = "RequestMethod"
@@ -1227,9 +1330,15 @@ frontends = [
         match_conditions = [
           {
             match_variable     = "RequestUri"
-            operator           = "RegEx"
+            operator           = "Contains"
             negation_condition = false
-            match_values       = ["/opal-fines-service/minor-creditor-accounts/[0-9]+/header-summary/?(?:\\?.*)?$"]
+            match_values       = ["/opal-fines-service/minor-creditor-accounts/"]
+          },
+          {
+            match_variable     = "RequestUri"
+            operator           = "Contains"
+            negation_condition = false
+            match_values       = ["/header-summary"]
           },
           {
             match_variable     = "RequestMethod"
