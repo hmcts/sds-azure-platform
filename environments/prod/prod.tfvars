@@ -873,6 +873,11 @@ frontends = [
         selector       = "code"
       },
       {
+        match_variable = "RequestBodyPostArgNames"
+        operator       = "Equals"
+        selector       = "clientdata"
+      },
+      {
         match_variable = "RequestCookieNames"
         operator       = "Equals"
         selector       = "opal-session"
