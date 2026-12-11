@@ -723,7 +723,13 @@ frontends = [
         "942450"
       ],
     }
-    global_exclusions = []
+    global_exclusions = [
+      {
+        match_variable = "RequestBodyPostArgNames"
+        operator       = "Equals"
+        selector       = "clientdata"
+      }
+    ]
     custom_rules = [
       {
         name                           = "RateLimitDraftAccountCreation"
