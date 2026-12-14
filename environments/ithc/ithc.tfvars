@@ -83,7 +83,7 @@ frontends = [
     backend_domain = ["firewall-nonprodi-palo-sdsithc.uksouth.cloudapp.azure.com"]
     disabled_rules = {}
     health_path    = "/status"
-    mode           = "Detection"
+    mode           = "Prevention"
     global_exclusions = [
       {
         match_variable = "RequestCookieNames"

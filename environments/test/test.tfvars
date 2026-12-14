@@ -82,7 +82,7 @@ frontends = [
     name           = "darts-portal"
     custom_domain  = "darts.test.apps.hmcts.net"
     dns_zone_name  = "apps.hmcts.net"
-    mode           = "Detection"
+    mode           = "Prevention"
     backend_domain = ["firewall-nonprodi-palo-sdstest.uksouth.cloudapp.azure.com"]
     cache_enabled  = "false"
 
@@ -120,7 +120,7 @@ frontends = [
     name           = "darts-magistrates-portal"
     custom_domain  = "darts-magistrates.test.apps.hmcts.net"
     dns_zone_name  = "test.apps.hmcts.net"
-    mode           = "Detection"
+    mode           = "Prevention"
     backend_domain = ["firewall-nonprodi-palo-sdstest.uksouth.cloudapp.azure.com"]
     cache_enabled  = "false"
 
@@ -628,7 +628,7 @@ frontends = [
   #   },
   {
     name           = "pre-portal"
-    mode           = "Detection"
+    mode           = "Prevention"
     custom_domain  = "pre-portal.test.platform.hmcts.net"
     dns_zone_name  = "test.platform.hmcts.net"
     backend_domain = ["firewall-nonprodi-palo-sdstest.uksouth.cloudapp.azure.com"]
