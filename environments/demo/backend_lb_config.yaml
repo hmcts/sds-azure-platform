@@ -80,7 +80,7 @@ gateways:
         ssl_enabled: true
         health_path_override: /health
 
-             # Opal
+      # Opal
       - product: opal
         component: fines-service
         ssl_enabled: true
@@ -93,6 +93,28 @@ gateways:
       - product: opal
         component: user-service
         ssl_enabled: true
+      - product: opal
+        component: file-handler-service
+        ssl_enabled: true
+      - product: opal
+        component: maintenance-service
+        ssl_enabled: true
+      # Opal - R1C
+      - product: opal
+        component: fines-service-r1c
+        ssl_enabled: true
+      - product: opal
+        component: logging-service-r1c
+        ssl_enabled: true
+      - product: opal
+        component: user-service-r1c
+        ssl_enabled: true
+      - product: opal
+        component: file-handler-service-r1c
+        ssl_enabled: true
+      - product: opal
+        component: maintenance-service-r1c
+        ssl_enabled: true
 
      # PDDA
       - product: pdda
@@ -104,10 +126,4 @@ gateways:
     # Apps Reg
       - product: appreg
         component: api
-        ssl_enabled: true
-      - product: opal
-        component: file-handler-service
-        ssl_enabled: true
-      - product: opal
-        component: maintenance-service
         ssl_enabled: true
