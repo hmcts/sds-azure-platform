@@ -958,6 +958,7 @@ frontends = [
   {
     name           = "hmcts-courtfines-demo"
     custom_domain  = "courtfines-app.demo.platform.hmcts.net"
+    mode           = "Prevention"
     dns_zone_name  = "demo.platform.hmcts.net"
     backend_domain = ["firewall-nonprodi-palo-sdsdemoappgateway.uksouth.cloudapp.azure.com"]
     disabled_rules = {}
