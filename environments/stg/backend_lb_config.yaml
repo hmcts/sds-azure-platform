@@ -64,7 +64,7 @@ gateways:
         component: api
         ssl_enabled: true
         health_path_override: /health
-     # Opal
+      # Opal
       - product: opal
         component: fines-service
         ssl_enabled: true
@@ -76,6 +76,28 @@ gateways:
         ssl_enabled: true
       - product: opal
         component: user-service
+        ssl_enabled: true
+      - product: opal
+        component: file-handler-service
+        ssl_enabled: true
+      - product: opal
+        component: maintenance-service
+        ssl_enabled: true
+      # Opal - R1C
+      - product: opal
+        component: fines-service-ptl
+        ssl_enabled: true
+      - product: opal
+        component: logging-service-ptl
+        ssl_enabled: true
+      - product: opal
+        component: user-service-ptl
+        ssl_enabled: true
+      - product: opal
+        component: file-handler-service-ptl
+        ssl_enabled: true
+      - product: opal
+        component: maintenance-service-ptl
         ssl_enabled: true
     # Court and Tribunal Hearings
       - product: cath
@@ -94,13 +116,4 @@ gateways:
     # Apps Reg
       - product: appreg
         component: api
-        ssl_enabled: true
-      - product: opal
-        component: file-handler-service
-        ssl_enabled: true
-      - product: opal
-        component: maintenance-service
-        ssl_enabled: true
-      - product: opal
-        component: external-api
         ssl_enabled: true
