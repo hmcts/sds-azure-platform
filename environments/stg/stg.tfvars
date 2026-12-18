@@ -1173,6 +1173,43 @@ frontends = [
     global_exclusions = []
   },
   {
+    name           = "opal-frontend-ptl"
+    custom_domain  = "opal-frontend-ptl.staging.apps.hmcts.net"
+    dns_zone_name  = "staging.apps.hmcts.net"
+    backend_domain = ["firewall-prod-int-palo-sdsstg.uksouth.cloudapp.azure.com"]
+    cache_enabled  = "false"
+    disabled_rules = {
+      SQLI = [
+        "942440",
+        "942430",
+        "942450"
+      ],
+    }
+    global_exclusions = [
+      {
+        match_variable = "RequestBodyPostArgNames"
+        operator       = "Equals"
+        selector       = "clientdata"
+      }
+    ]
+  },
+  {
+    name           = "opal-rm-frontend-ptl"
+    custom_domain  = "opal-rm-frontend-ptl.staging.apps.hmcts.net"
+    dns_zone_name  = "staging.apps.hmcts.net"
+    backend_domain = ["firewall-prod-int-palo-sdsstg.uksouth.cloudapp.azure.com"]
+    cache_enabled  = "false"
+    disabled_rules = {
+      SQLI = [
+        "942440",
+        "942430",
+        "942450",
+        "942120"
+      ],
+    }
+    global_exclusions = []
+  },
+  {
     name                = "hmcts-courtfines-staging"
     custom_domain       = "courtfines-app.staging.platform.hmcts.net"
     dns_zone_name       = "staging.platform.hmcts.net"
