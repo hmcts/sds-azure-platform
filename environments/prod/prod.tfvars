@@ -71,14 +71,6 @@ global_blocklist = [
 
 frontends = [
   {
-    name           = "dts-legacy-apps---certificatedbailiffs"
-    mode           = "Detection" #detection config set and PR raised 20 Dec 2021
-    custom_domain  = "waf.certificatedbailiffs.justice.gov.uk"
-    dns_zone_name  = "certificatedbailiffs.justice.gov.uk"
-    backend_domain = ["dualstack.certi-loadb-q2s48nuaqsc6-1478330638.eu-west-2.elb.amazonaws.com"]
-    shutter_app    = false
-  },
-  {
     name              = "dts-legacy-apps---redirect-service"
     mode              = "Detection" #detection config set and PR raised 20 Dec 2021
     custom_domain     = "proxywaf.digital.justice.gov.uk"

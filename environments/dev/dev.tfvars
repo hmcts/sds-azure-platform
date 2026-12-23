@@ -123,14 +123,6 @@ frontends = [
     ]
   },
   {
-    name           = "dev-certificatedbailiffs"
-    custom_domain  = "dev.certificatedbailiffs.justice.gov.uk"
-    dns_zone_name  = "certificatedbailiffs.justice.gov.uk"
-    backend_domain = ["certi-loadb-a49bsydpgeb7-1204811385.eu-west-2.elb.amazonaws.com"]
-    shutter_app    = false
-    enable_ssl     = true
-  },
-  {
     name             = "sds-api-mgmt"
     custom_domain    = "sds-api-mgmt.dev.platform.hmcts.net"
     dns_zone_name    = "dev.platform.hmcts.net"

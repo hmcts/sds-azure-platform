@@ -574,14 +574,6 @@ frontends = [
     ]
   },
   {
-    name           = "staging-certificatedbailiffs"
-    custom_domain  = "staging.certificatedbailiffs.justice.gov.uk"
-    dns_zone_name  = "certificatedbailiffs.justice.gov.uk"
-    backend_domain = ["dualstack.certi-loadb-vzujs6ulbuut-415542592.eu-west-2.elb.amazonaws.com"]
-    shutter_app    = false
-
-  },
-  {
     name             = "sds-api-mgmt"
     custom_domain    = "sds-api-mgmt.staging.platform.hmcts.net"
     dns_zone_name    = "staging.platform.hmcts.net"
