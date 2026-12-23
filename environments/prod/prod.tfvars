@@ -79,30 +79,6 @@ frontends = [
     shutter_app    = false
   },
   {
-    name           = "dts-legacy-apps---civilappeals-casetracker"
-    mode           = "Detection" #detection config set and PR raised 20 Dec 2021
-    custom_domain  = "waf.casetracker.justice.gov.uk"
-    dns_zone_name  = "casetracker.justice.gov.uk"
-    backend_domain = ["dualstack.civil-loadb-qvbu457dp1b-1835055660.eu-west-2.elb.amazonaws.com"]
-    shutter_app    = false
-  },
-  {
-    name           = "dts-legacy-apps---courtfines"
-    mode           = "Detection" #detection config set and PR raised 20 Dec 2021
-    custom_domain  = "waf.courtfines.direct.gov.uk"
-    dns_zone_name  = "courtfines.direct.gov.uk"
-    backend_domain = ["dualstack.court-loadb-8mcola2l2by0-173012739.eu-west-2.elb.amazonaws.com"]
-    shutter_app    = false
-  },
-  {
-    name           = "dts-legacy-apps---immigration-appeals-iacfees"
-    mode           = "Detection" #detection config set and PR raised 20 Dec 2021
-    custom_domain  = "waf.immigrationappealsonline.justice.gov.uk"
-    dns_zone_name  = "immigrationappealsonline.justice.gov.uk"
-    backend_domain = ["dualstack.iacfees-p-elbhmcts-6jxi2y1j3cgc-1579084157.eu-west-1.elb.amazonaws.com"]
-    shutter_app    = false
-  },
-  {
     name              = "dts-legacy-apps---redirect-service"
     mode              = "Detection" #detection config set and PR raised 20 Dec 2021
     custom_domain     = "proxywaf.digital.justice.gov.uk"
